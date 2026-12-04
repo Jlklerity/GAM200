@@ -1,0 +1,7 @@
+{
+	"components": {
+        "transform": { "scale": [0.15, 0.15] },
+        "sprite": { "texture": "BronzeMetal.jpg", "layer": "Objects" },
+	"item":   { "item": "Bronze", "value": 20, "radius": 0.3}
+    }
+}

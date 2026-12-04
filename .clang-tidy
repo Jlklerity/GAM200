@@ -1,0 +1,242 @@
+---
+# .clang-tidy — LLVM 18.1.3 | C++20 | CMake project
+#
+# ═══════════════════════════════════════════════════════════
+#
+#   Single line:  // NOLINT(check-name)       — this line only
+#   Next line:    // NOLINTNEXTLINE(check-name)
+#   Block:        // NOLINTBEGIN(check-name)
+#                 ...
+#                 // NOLINTEND(check-name)
+#
+#   Always name the specific check. Always add a comment explaining why.
+#   Never use bare // NOLINT without a check name.
+# ═══════════════════════════════════════════════════════════
+
+Checks: >-
+  *,
+
+  -abseil-*,
+  -altera-*,
+  -android-*,
+  -boost-*,
+  -darwin-*,
+  -fuchsia-*,
+  -google-*,
+  -linuxkernel-*,
+  -llvm-*,
+  -llvmlibc-*,
+  -mpi-*,
+  -objc-*,
+  -zircon-*,
+
+  -clang-diagnostic-unknown-warning-option,
+
+  -modernize-use-trailing-return-type,
+  -readability-else-after-return,
+  -readability-static-accessed-through-instance,
+  -readability-avoid-const-params-in-decls,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-uppercase-literal-suffix,
+
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-owning-memory,
+
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+
+  -clang-analyzer-security.insecureAPI.rand,
+
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+
+  -hicpp-avoid-c-arrays,
+  -hicpp-braces-around-statements,
+  -hicpp-member-init,
+  -hicpp-move-const-arg,
+  -hicpp-new-delete-operators,
+  -hicpp-no-array-decay,
+  -hicpp-no-malloc,
+  -hicpp-special-member-functions,
+  -hicpp-use-auto,
+  -hicpp-use-emplace,
+  -hicpp-use-equals-default,
+  -hicpp-use-equals-delete,
+  -hicpp-use-noexcept,
+  -hicpp-use-nullptr,
+  -hicpp-use-override,
+  -hicpp-uppercase-literal-suffix,
+  -hicpp-vararg,
+
+  -cert-dcl03-c,
+  -cert-dcl16-c,
+  -cert-dcl37-c,
+  -cert-dcl51-cpp,
+  -cert-err09-cpp,
+  -cert-err61-cpp,
+  -cert-fio38-c,
+  -cert-oop11-cpp,
+  -cert-oop54-cpp,
+  -cert-pos44-c
+
+# Analyze project headers only; exclude the CMake build directory.
+# Override per-run: --header-filter='<pattern>'
+HeaderFilterRegex: '^(?!.*/build/).+'
+
+# Uses the project .clang-format file for formatting fix suggestions.
+FormatStyle: file
+
+# CamelCase here is PascalCase IRL so...
+
+CheckOptions:
+
+  # ── Namespaces ────────────────────────────────────────────────────────────
+  # example: namespace Shader / namespace TileMapObj
+  - key: readability-identifier-naming.NamespaceCase
+    value: CamelCase
+
+  # ── Classes ───────────────────────────────────────────────────────────────
+  # example: class TileMapObject / PlayerManager
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.AbstractClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.AbstractClassPrefix
+    value: I
+
+  # ── Structs ───────────────────────────────────────────────────────────────
+  # example: struct TransfromData / VertexData / TileInfo
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructIgnoredRegexp
+    value: '^(bool|float|int|uint)[2-4]$'
+
+  # ── Enums ─────────────────────────────────────────────────────────────────
+  # example: enum class RenderMode { Wireframe, Shaded };
+  # use //NOLINT(readability-identifier-naming) - reason to exclude things line by line for cases like Logging
+  # or use // NOLINTBEGIN(readability-identifier-naming) and // NOLINTEND(readability-identifier-naming)
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantIgnoredRegexp
+    value: '^CS180.*'
+  - key: readability-identifier-naming.ScopedEnumConstantCase
+    value: CamelCase
+
+  # ── Unions ────────────────────────────────────────────────────────────────
+  # example: union VertexData / PixelValue
+  - key: readability-identifier-naming.UnionCase
+    value: CamelCase
+
+  # ── Type Aliases ──────────────────────────────────────────────────────────
+  # TypedefIgnoredRegexp lets project-prefixed C typedefs use an all-caps
+  # acronym prefix (CS180Foo) instead of failing strict CamelCase (Cs180Foo).
+  # example: using EntityID = unsigned int; using TransformList = std::vector<Transform>
+  - key: readability-identifier-naming.TypedefCase
+    value: CamelCase
+  - key: readability-identifier-naming.TypeAliasCase
+    value: CamelCase
+  - key: readability-identifier-naming.TypeAliasIgnoredRegexp
+    value: '^(bool|float|int|uint)[2-4]$'
+
+  # ── Template Parameters ───────────────────────────────────────────────────
+  # CamelCase covers both single-letter T and descriptive names like Key, Value.
+  # example: template <typename Key, typename Value>
+  - key: readability-identifier-naming.TypeTemplateParameterCase
+    value: CamelCase
+  - key: readability-identifier-naming.ValueTemplateParameterCase
+    value: CamelCase
+  - key: readability-identifier-naming.TemplateTemplateParameterCase
+    value: CamelCase
+
+  # ── Free Functions ────────────────────────────────────────────────────────
+  # example: CreateWindows(), LoadTexture(), CalculateDistance()
+  - key: readability-identifier-naming.FunctionCase
+    value: CamelCase
+
+  # ── Methods ───────────────────────────────────────────────────────────────
+  # MethodCase is the default for all access levels.
+  # PrivateMethodCase overrides it for private methods.
+  # public: PascalCase / protected: PascalCase | example: public: void TakeDamage(int damage); protected: void UpdatePhysics();
+  # private: camelBack | example: private: void calculateDamage(); void updateAnimation();
+  - key: readability-identifier-naming.MethodCase
+    value: CamelCase
+  #- key: readability-identifier-naming.PrivateMethodCase //commented out since private is up to person to name
+  #  value: camelBack //commented out since private is up to person to name
+
+  # ── Local Variables & Parameters ──────────────────────────────────────────
+  # example: int current_health = 100; , float movement_speed = 5.0f; , Player player;
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.LocalVariableCase
+    value: lower_case
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+
+  # ── Member Variables ──────────────────────────────────────────────────────
+  # MemberCase is the default; PublicMemberCase overrides it for public fields.
+  # Public: PascalCase | example: public: int Health; float MovementSpeed;
+  # Protected: no enforced, Private: no enforced
+  #- key: readability-identifier-naming.MemberCase // no enforce for private/ protected member
+  #  value: camelBack // no enforce for private/ protected member
+  - key: readability-identifier-naming.PublicMemberCase
+    value: CamelCase
+  #- key: readability-identifier-naming.PublicMemberIgnoredRegexp // no enforce for private/ protected member
+  #  value: '^[xyzwrgbastuv]$' // no enforce for private/ protected member
+
+  # ── Global Variables (mutable): g_snake_case ───────────────────────────────
+  # Prefix 'g_' is stripped before case check: g_fun_times → fun_times (snake_case ✓)
+  # example: g_logger = nullptr; g_player_count = 0;
+  - key: readability-identifier-naming.GlobalVariableCase
+    value: lower_case
+  - key: readability-identifier-naming.GlobalVariablePrefix
+    value: g_
+
+  # ── Constants ─────────────────────────────────────────────────────────────
+  # Normal const variables: Any naming convention
+  # Constant class members: Any naming convention
+  # Global constants: g_ + UPPER_CASE
+  # Static constants: UPPER_CASE
+  # Constexpr variables: UPPER_CASE
+  # Local constants: Any naming convention
+  # Local constexpr variables: UPPER_CASE
+
+  #- key: readability-identifier-naming.ConstantCase
+  #  value: UPPER_CASE
+  #- key: readability-identifier-naming.ConstantMemberCase
+  #  value: UPPER_CASE
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: g_
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.GlobalConstexprVariablePrefix
+    value: g_
+  - key: readability-identifier-naming.StaticConstantCase
+    value: UPPER_CASE
+  #- key: readability-identifier-naming.LocalConstantCase
+  #  value: UPPER_CASE
+  - key: readability-identifier-naming.LocalConstexprVariableCase
+    value: UPPER_CASE
+
+  # ── Macros ────────────────────────────────────────────────────────────────
+  # example: #define MAX_HEALTH 100, #define ENABLE_DEBUG 1, #ifdef _DEBUG, etc.
+  - key: readability-identifier-naming.MacroDefinitionCase
+    value: UPPER_CASE
+
+  # ── Check Tuning ──────────────────────────────────────────────────────────
+  # Classes with only a defaulted destructor don't require the full Rule of Five.
+  - key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+    value: 'true'
+  # Only suggest `auto` when the replaced type name is 5+ characters long.
+  - key: modernize-use-auto.MinTypeNameLength
+    value: '5'
+  # Allow complex-but-legitimate algorithms (e.g. intersection tests, decompositions).
+  # Default is 25; 50 avoids noise on dense-but-correct math functions.
+  - key: readability-function-cognitive-complexity.Threshold
+    value: '50'

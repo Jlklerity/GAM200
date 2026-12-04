@@ -1,0 +1,28 @@
+{
+    "ambientLight": [0.2, 0.2, 0.2],
+    "tilemaps": [
+        { "prefab": "tilemap_enemy_test", "transform": { "position": [-0.5, -0.5] } }
+    ],
+    "lights": [
+        { "prefab": "light_torch" }
+    ],
+    "gameobjects": [
+
+	{ "prefab": "player", "transform": { "position": [0.0, 0.0] } },
+	{ "prefab": "item_goldmetal",   "transform": { "position": [12.20, 23.25] }, "item": { "itemid": "vault" } },
+	{ "prefab": "item_silvermetal", "transform": { "position": [12.25, 6.25] } },
+	{ "prefab": "item_bronzemetal", "transform": { "position": [4.25, 9.75] } },
+        { "prefab": "enemy_normal",     "transform": { "position": [12.25, 13.75] } },
+	{ "prefab": "enemy_aggressive", "transform": { "position": [12.25, 5.25] } },
+	{ "prefab": "enemy_avoidant",   "transform": { "position": [4.25, 10.25] } },
+	{ "prefab": "enemy_normal",     "transform": { "position": [18.75, 14.25]} },
+	{ "prefab": "enemy_aggressive", "transform": { "position": [8.25, 9.75] }, "enemy": { "tier": "Hard" } },
+	{ "prefab": "enemy_normal",     "transform": { "position": [5.75, 0.75]}, "enemy": { "tier": "Hard" } },
+        { "prefab": "enemy_aggressive", "transform": { "position": [12.25, 22.25] }, "guard": { "objective": "vault" } },
+        { "prefab": "enemy_aggressive", "transform": { "position": [11.25, 22.25] }, "guard": { "objective": "vault" } },
+        { "prefab": "enemy_aggressive", "transform": { "position": [13.25, 22.25] }, "guard": { "objective": "vault" } },
+        { "prefab": "enemy_aggressive", "transform": { "position": [10.25, 23.25] }, "guard": { "objective": "vault" }, "enemy": { "tier": "Hard" } },
+        { "prefab": "enemy_aggressive", "transform": { "position": [14.25, 23.25] }, "guard": { "objective": "vault" }, "enemy": { "tier": "Hard" } },
+        { "prefab": "enemy_aggressive", "transform": { "position": [12.25, 21.25] }, "guard": { "objective": "vault" }, "enemy": { "tier": "Hard" } }
+    ]
+}

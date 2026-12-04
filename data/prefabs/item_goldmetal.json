@@ -1,0 +1,7 @@
+{
+	"components": {
+        "transform": { "scale": [0.30, 0.30] },
+        "sprite": { "texture": "GoldMetal.jpg", "layer": "Objects" },
+	"item":   { "item": "Gold", "value": 100, "radius": 0.3}
+    }
+}

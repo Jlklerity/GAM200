@@ -1,0 +1,19 @@
+{
+    "components": {
+        "tilemap": {
+            "csv": "enemy_test.csv",
+            "texture": "lpc-tileset-terrain-winter_0.png",
+            "tileSizeInPixels": 32,
+            "cellSize": 0.5,
+            "tileTypes": [
+                { "id": 1402, "type": "Collision", "name": "walls" },
+                { "id": 1214, "type": "Collision", "name": "dark boxes" }
+            ],
+            "castsShadows": true,
+            "shadowTiles": [1402]
+            
+        }
+    }
+    
+}
+

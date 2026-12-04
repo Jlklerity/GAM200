@@ -1,0 +1,14 @@
+{
+    "components": {
+        "light": {
+            "type": "Spotlight",
+            "height": 10,
+            "radius": 10,
+            "direction": [0.1, 0.1],
+            "color": [255, 255, 0],
+            "intensity": 0.5599999967962503,
+            "castsShadows": false,
+            "shadowStrength": 1
+        }
+    }
+}

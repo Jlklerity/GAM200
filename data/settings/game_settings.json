@@ -1,0 +1,30 @@
+{
+    "saveFile": "savegame.json",
+    "font": "PressStart2P-Regular.ttf",
+    "sounds": [
+        { "name": "sound", "path": "sounds/SFX/faqu.mp3", "stream": false }
+    ],
+    "fpsRefreshInterval": 0.5,
+    "fpsText": { "label": "FPS: ", "position": [-1.65, 0.9], "size": 0.03, "layer": "UI" },
+    "gameObjectCountText": { "label": "GameObject Count: ", "position": [-1.5, 0.85], "size": 0.03, "layer": "UI" },
+    "camera": { "zoom": 0.5, "moveSpeed": 5.0, "zoomStep": 0.05 },
+    "noise": { "range": 3.0, "rangeStep": 0.5, "loudness": 1.0 },
+    "playSound": { "name": "sound", "channel": 0, "loop": false },
+    "keys": {
+        "toggleConsoleLogging": "Q",
+        "save": "K",
+        "load": "L",
+        "moveUp": "W",
+        "moveLeft": "A",
+        "moveDown": "S",
+        "moveRight": "D",
+        "hidePlayer": "F",
+        "quit": "Escape",
+        "zoomIn": "ScrollUp",
+        "zoomOut": "ScrollDown",
+        "noiseRangeUp": "Up",
+        "noiseRangeDown": "Down",
+        "makeNoise": "E",
+        "playSound": "Z"
+    }
+}

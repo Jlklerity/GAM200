@@ -1,0 +1,9 @@
+bridge sounds/SFX/bridge.mp3
+crickets sounds/SFX/crickets.mp3
+faq sounds/SFX/faqu.mp3
+goat sounds/SFX/goat.mp3
+no sounds/SFX/no.mp3
+scream sounds/SFX/scream.mp3
+show sounds/SFX/show.mp3
+ack sounds/SFX/ack.mp3
+BGM sounds/BGM/sticher-slow.mp3

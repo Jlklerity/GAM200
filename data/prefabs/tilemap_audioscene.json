@@ -1,0 +1,13 @@
+{
+    "components": {
+        "tilemap": {
+            "csv": "audioscene.csv",
+            "texture": "lpc-tileset-terrain-winter_0.png",
+            "tileSizeInPixels": 64,
+            "cellSize": 0.5,
+            "tileTypes": [
+                { "id": 196, "type": "Collision", "name": "walls" }
+            ]
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "tilemaps": [
+        { "prefab": "tilemap_audioscene", "transform": { "position": [-0.5, -0.5] } }
+    ],
+    "gameobjects": []
+}

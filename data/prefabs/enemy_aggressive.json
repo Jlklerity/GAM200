@@ -1,0 +1,19 @@
+{
+    "components": {
+        "transform": { "scale": [0.4, 0.4] },
+        "sprite": { "texture": "spike.jpg", "layer": "Objects" },
+        "collider": { "type": "Rectangle", "enabled": true },
+        "enemy": {
+            "stats": {
+                "type": "Aggressive",
+                "speed": 3.0,
+                "detectRange": 2.0,
+                "lostTime": 2.0,
+                "arriveDistance": 0.02,
+                "repathInterval": 0.25,
+                "alertThreshold": 0.6,
+                "suspiciousThreshold": 0.25
+            }
+        }
+    }
+}
